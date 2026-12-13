@@ -1,0 +1,38 @@
+{
+  "name": "employee-records",
+  "productName": "Employee Records",
+  "version": "1.0.0",
+  "description": "Employee Records - HR app for Seder Al Watan Company",
+  "author": "Seder Al Watan Company",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.sederalwatan.employeerecords",
+    "productName": "Employee Records",
+    "files": ["main.js", "app/**"],
+    "directories": { "output": "dist" },
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "app/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Employee Records",
+      "artifactName": "Employee Records Setup ${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Employee Records Portable ${version}.${ext}"
+    }
+  }
+}
