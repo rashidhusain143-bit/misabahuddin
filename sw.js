@@ -1,5 +1,5 @@
 // Offline cache for the Employee records app
-const C = 'employee-records-v5';
+const C = 'employee-records-v6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const CDN = /(^|\.)(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/;
 
