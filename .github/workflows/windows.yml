@@ -10,7 +10,11 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Get the code
+        shell: bash
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://github.com/${GITHUB_REPOSITORY}.git" src
+          shopt -s dotglob && cp -r src/* . && rm -rf src
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -28,6 +32,7 @@ jobs:
           name: Employee-Records-Windows
           path: desktop/dist/*.exe
       - name: Publish download page (GitHub Release)
+        continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
           tag_name: windows-v1.0.${{ github.run_number }}
